@@ -32,3 +32,8 @@ Options -Indexes
 </IfModule>
 AddType font/woff2 .woff2
 AddType image/webp .webp
+
+# Hide the GitHub deploy tracking file
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
