@@ -14,14 +14,14 @@ Static website for Strata Engineering (Pty) Ltd, a Strata Group company.
 - Server path: `/domains/strata-engineering.co.za/public_html`. Private backups are in `/domains/strata-engineering.co.za/site-backups/`.
 - PHP 8.0. `contact.php` emails enquiries to admin@strata-group.co.za.
 
-## GitHub secrets (Settings → Secrets and variables → Actions)
+## GitHub secret (Settings → Secrets and variables → Actions → **Secrets** tab → New repository secret)
 | Secret | Value |
 |---|---|
-| `FTP_SERVER` | `da14.domains.co.za` |
-| `FTP_USERNAME` | the deploy FTP account, e.g. `deploy@strata-engineering.co.za` |
-| `FTP_PASSWORD` | that account's password |
+| `FTP_PASSWORD` | password of the FTP account `admin@strata-engineering.co.za` |
 
-The FTP account's home folder must be `public_html` itself, so the deploy can't touch anything outside the website.
+Server (`da14.domains.co.za`) and username are set in `.github/workflows/deploy.yml`.
+
+The FTP account's home folder must be `public_html` itself (in DirectAdmin enter `domains/strata-engineering.co.za/public_html`; it prefixes `/home/stratae1/`), so the deploy can't touch anything outside the website.
 
 ## Rolling back
 Revert the commit on GitHub (or `git revert <sha>` and push). The action re-uploads the previous version.
