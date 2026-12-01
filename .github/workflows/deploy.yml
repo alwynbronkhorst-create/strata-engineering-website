@@ -1,4 +1,5 @@
 name: Deploy to Domains.co.za
+# Needs repo secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (see README).
 
 on:
   push:
