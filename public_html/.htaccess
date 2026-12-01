@@ -1,0 +1,34 @@
+# Strata Engineering: HTTPS redirect and security headers
+
+# Send all visitors to https://www.strata-engineering.co.za
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.strata-engineering.co.za%{REQUEST_URI} [L,R=301]
+
+# Don't list folder contents
+Options -Indexes
+
+<IfModule mod_headers.c>
+  # Browsers must use HTTPS for this site for the next year
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Only load scripts, styles, fonts and images from this site
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+  # Block other sites from showing this site inside a frame
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Don't let browsers guess file types
+  Header always set X-Content-Type-Options "nosniff"
+  # Share only the domain name when visitors follow links to other sites
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Turn off device features the site doesn't use
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
+
+# Cache fonts and images for 30 days
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+</IfModule>
+AddType font/woff2 .woff2
+AddType image/webp .webp
