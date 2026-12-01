@@ -1,5 +1,5 @@
 name: Deploy to Domains.co.za
-# Needs ONE repository secret: FTP_PASSWORD (Settings > Secrets and variables > Actions > Secrets tab).
+# Needs ONE repository secret: FTP_PASSWORD (Settings > Secrets and variables > Actions > Secrets tab). Added 2026-12-01.
 
 on:
   push:
